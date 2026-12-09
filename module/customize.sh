@@ -13,15 +13,18 @@ kern=$(uname -r)
 
 ui_print "- Phone: $model, firmware $build ($csc), Android $android"
 case "$model" in
-  SM-S918*) ;;
-  *) abort "! This module is for the Galaxy S23 Ultra (SM-S918*), not $model" ;;
+  SM-S911*|SM-S918*) ;;
+  *) abort "! This module is for the Galaxy S23 / S23 Ultra (SM-S911* / SM-S918*), not $model" ;;
 esac
 
 # The firmware the AirDrop/Wi-Fi 7 modules are checked against (tweaks.sh is the single source)
 kb=$(sed -n 's/^AIRDROP_KBASE=\([^ #]*\).*/\1/p' "$MODPATH/tweaks.sh" | head -n 1)
 fws=$(sed -n 's/^AIRDROP_FW="\([^"]*\)".*/\1/p' "$MODPATH/tweaks.sh" | head -n 1); ok=0
 for f in $fws; do [ "$kern" = "$kb$f" ] && ok=1; done
-if [ $ok = 1 ]; then
+if [ ! -f /vendor_dlkm/lib/modules/qca_cld3_kiwi_v2.ko ]; then
+  ui_print "- Wi-Fi hardware: qca6490 (S23 base); Wi-Fi 7 is unavailable."
+  ui_print "  Use the separate s23-airdrop (Mosey-only) module from tarun0/s23-base-tweaks for AirDrop."
+elif [ $ok = 1 ]; then
   ui_print "- AirDrop / Wi-Fi 7: the kernel modules match this kernel"
 else
   ui_print "! AirDrop / Wi-Fi 7 need firmware ${fws:-unknown};"

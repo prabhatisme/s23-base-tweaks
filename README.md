@@ -1,13 +1,30 @@
-# S23 Ultra Tweaks
+# S23 Base & Ultra Tweaks (`SM-S911*` + `SM-S918*`)
 
-**Get the features Samsung kept for newer Galaxy phones on your S23 Ultra.**
+**Port of `dtechterminal/s23-ultra-tweaks` (`v1.8.22`) for the Galaxy S23 base model (`SM-S911B` / `dm1q`, Android 17 / One UI 9.0, `S911BXXSAGZK4`), while keeping full Galaxy S23 Ultra (`SM-S918*`) support.**
 
-AirDrop with iPhones and Macs, Wi-Fi 7, a 6 GHz hotspot, pro camera controls, Galaxy AI extras and more. You pick them on one simple page, with a switch for each. There's nothing to flash and nothing to wipe, and a reboot puts the phone back to stock.
+6 GHz hotspot, pro camera controls, Galaxy AI extras, adaptive color tone, notification highlights, 24 fps video, HideKSU, and more. You pick them on one simple page, with a switch for each. There's nothing to flash and nothing to wipe, and a reboot puts the phone back to stock.
 
-**[⬇️ Download the latest version](https://github.com/dtechterminal/s23-ultra-tweaks/releases/latest)** · [📖 Everything it does, in detail](docs/GUIDE.md)
+[📖 Everything it does, in detail](docs/GUIDE.md) · [📝 Changelog](CHANGELOG.md)
+
+## S23 Base (`SM-S911*`) Port Notes
+
+- **Fork**: `prabhatisme/s23-base-tweaks` (upstream: `dtechterminal/s23-ultra-tweaks`; `qca6490` AirDrop reference: `tarun0/s23-base-tweaks`).
+- **Model & hardware guards**: Accepts `SM-S911*` alongside `SM-S918*`, detects the S23 base Wi-Fi driver (`qca_cld3_qca6490.ko`), sets `IN_MODEL=SM-S911B`, and blocks S23 Ultra-only Wi-Fi 7 (`wifi7`, `wifi7icon`).
+- **Pre-built `S911BXXSAGZK4` (INS) patches**:
+  - **`hideksu`**: `services.jar` MD5 `a9adf75e898eacfeb043b93cdb848dda` -> `53dbec4c16702be9bcb9eb3b0f2fbcb7` (`hideksu-a9adf75e.tar.gz`, SHA-256 `e0671cd1c7e4f4f8db4bb6d4fb5d4f28336df2ae3c046082aa951b0778e32ced`).
+  - **`colortone`**: `device/files/SecSettings-ead-S911BXXSAGZK4.patch`.
+  - **`highlights`**: `device/files/SecSettings-nh-S911BXXSAGZK4.patch` and `device/files/SecSettings-nh-ead-S911BXXSAGZK4.patch`.
+  - **`profps`**: `device/files/SamsungCamera-24fps-S911BXXSAGZK4.patch`.
+- **Camera HAL safety gate**: 7 unverified camera HAL tweaks (`logvideo`, `camerahdr`, `hdr2023`, `wideflash`, `zoomrocker`, `uhd60lenses`, `anamorphic`) are blocked by default on `SM-S911*`. Opt in manually only by creating `/data/adb/s23tweaks/allow-s911-camhal`.
+- **Hardware & build limits on `SM-S911B`**:
+  - **No Wi-Fi 7**: S23 base uses Qualcomm `qca6490` (Wi-Fi 6E), not `kiwi_v2` (Wi-Fi 7).
+  - **AirDrop**: Redirected to `tarun0/s23-base-tweaks` for `qca6490` Mosey-only AirDrop.
+  - **`chargewatts`**: Not yet built for `S911BXXSAGZK4` (requires Android SDK `android.jar` + `d8`).
+- **Payload setup for `hideksu-a9adf75e.tar.gz`**: Shared S24 payloads download from upstream's `payloads-S918WVLU8GZIF` release. Supply `out/hideksu-a9adf75e.tar.gz` via `S23T_PAYLOADS=out/ bash install.sh`, place it at `/data/adb/s23tweaks/dl/hideksu-a9adf75e.tar.gz` on the phone, or attach it to a GitHub release on this fork.
+- **Testing safety**: Keep **More options -> Turn features back on after a restart** OFF while testing, and back up important data before starting.
 
 **What's new:**
-- **v1.8.22**: HideKSU now works on the S918B's AGZK4 update. [All changes](CHANGELOG.md)
+- **v1.8.22**: HideKSU now works on the S918B's AGZK4 update (and `SM-S911B` `S911BXXSAGZK4` in this fork). [All changes](CHANGELOG.md)
 - **v1.8.21**: colour tone, the notification highlights page and 24 fps for the S918U1; News in Now Brief now says when your Now Brief can't show it; better bug reports for Quick Share issues. [All changes](CHANGELOG.md)
 - **v1.8.20**: fewer apps closing in the background, screenshots in apps that block them, network speed in the status bar, a lighter log recorder, and fixes for applying several times in one boot. [All changes](CHANGELOG.md)
 - **v1.8.19**: applies in under 25 seconds, adds USB tethering that works on a Mac and a hotspot that Macs treat like an iPhone's, and gives the page a fresh look in your wallpaper's colours. [All changes](CHANGELOG.md)
@@ -65,7 +82,7 @@ Root-checking apps such as CRED stop seeing root or the tweaks, with nothing inj
 
 ## ✅ What you need
 
-- A **Galaxy S23 Ultra** on **One UI 9** (Android 17). AirDrop and Wi-Fi 7 need firmware build **GZIF**; the page tells you if yours differs.
+- A **Galaxy S23 (`SM-S911*`)** or **Galaxy S23 Ultra (`SM-S918*`)** on **One UI 9** (Android 17). S23 base (`SM-S911B`) includes patches for **`S911BXXSAGZK4`**; AirDrop and Wi-Fi 7 on S23 Ultra need firmware build **GZIF**.
 - **Root, without unlocking the bootloader:** [DFRoot](https://github.com/diabl0w/DFRoot) plus its [KernelSU app](https://github.com/diabl0w/KernelSU/releases/tag/samsung-v2.2). Install both, open DFRoot and tap **LAUNCH ROOT**.
 
 > Rooting has side effects and you do it at your own risk.
