@@ -79,7 +79,7 @@ On your Mac/Linux computer inside this repo:
 ```bash
 bash module/build.sh
 ```
-This validates the repo and creates `out/s23-ultra-tweaks-v1.8.22.zip`.
+This validates the repo and creates `out/s23-base-tweaks-v1.8.22.zip`.
 
 ### Step 2: Prepare the `hideksu` payload (`SM-S911B` `S911BXXSAGZK4`)
 Shared S24 payloads (`audioeraser`, `galaxyai`, `colortone`, `settingssearch`, `callscreen`) download automatically from upstream's `payloads-S918WVLU8GZIF` release.
@@ -90,12 +90,12 @@ Because `hideksu-a9adf75e.tar.gz` (SHA-256 `e0671cd1c7e4f4f8db4bb6d4fb5d4f28336d
   S23T_PAYLOADS=out/ bash install.sh
   ```
 - **Option B (KernelSU Module ZIP + WebUI on phone):**
-  1. Copy `out/s23-ultra-tweaks-v1.8.22.zip` to your phone.
+  1. Copy `out/s23-base-tweaks-v1.8.22.zip` to your phone.
   2. Open **KernelSU → Modules → Install**, select the zip, and **Reboot**.
   3. After rebooting and running DFRoot again, copy `out/hideksu-a9adf75e.tar.gz` to `/data/adb/s23tweaks/dl/hideksu-a9adf75e.tar.gz` on the phone (the module always checks `/data/adb/s23tweaks/dl/` before downloading).
 
 ### Step 3: Run your first safe test
-1. Open **KernelSU → Modules → S23 Base & Ultra Tweaks** and tap the **WebUI** (page) icon.
+1. Open **KernelSU → Modules → S23 Base Tweaks** and tap the **WebUI** (page) icon.
 2. Confirm **More options → Turn features back on after a restart** is **OFF**.
 3. Turn ON only **Battery health** (`battery`) and **HideKSU** (`hideksu`), then tap **Apply**.
 4. Wait ~20–30 seconds while Android restarts the framework once (screen goes black briefly).

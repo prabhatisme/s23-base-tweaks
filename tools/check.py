@@ -336,7 +336,7 @@ def check_versions(release=False):
     off = [f"{k} has {val}" for k, val in places.items() if val != v and k not in ahead]
     assert not off, f"module/module.prop is {v}, but {'; '.join(off)}"
     assert len(set(ahead.values())) < 2, f"the next release's notes name two versions: {'; '.join(f'{k} has {val}' for k, val in ahead.items())}"
-    want_zip = f"/releases/download/{v}/s23-ultra-tweaks-{v}.zip"
+    want_zip = f"/releases/download/{v}/s23-base-tweaks-{v}.zip"
     assert str(upd.get("zipUrl", "")).endswith(want_zip), f"module/update.json: zipUrl doesn't end in {want_zip}"
 
     code = prop.get("versionCode", "")

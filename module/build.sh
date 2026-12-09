@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the KernelSU module zip: out/s23-ultra-tweaks-<version>.zip (macOS or Linux).
+# Builds the KernelSU module zip: out/s23-base-tweaks-<version>.zip (macOS or Linux).
 #   module/build.sh [--no-check]
 # The zip holds only scripts and the module page. Each tweak's files (the AirDrop driver, the S24 apps,
 # Language Core) are downloaded by the phone from the GitHub release when that tweak is picked; their
@@ -44,7 +44,7 @@ find "$S" -type d -exec chmod 755 {} +
 find "$S" -type f -exec chmod 644 {} +
 for f in customize.sh service.sh action.sh uninstall.sh tweaks.sh; do chmod 755 "$S/$f"; done
 
-mkdir -p "$ROOT/out"; Z=$ROOT/out/s23-ultra-tweaks-$VER.zip; rm -f "$Z"
+mkdir -p "$ROOT/out"; Z=$ROOT/out/s23-base-tweaks-$VER.zip; rm -f "$Z"
 # sorted names and fixed times, so the same inputs give the same zip
 (cd "$S" && find . -exec touch -h -t 202601010000 {} + && find . -mindepth 1 | sed 's|^\./||' | LC_ALL=C sort |
   COPYFILE_DISABLE=1 zip -q -X -9 -@ "$Z")
