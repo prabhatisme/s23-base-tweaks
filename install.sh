@@ -125,6 +125,7 @@ while IFS='|' read -r t_id t_cat t_gate t_optin t_text; do
   ids+=("$t_id"); cat+=("$t_cat"); gate+=("$t_gate"); optin+=("$t_optin"); desc+=("$t_text")
 done <<'EOF'
 # >>> TWEAKS
+airdrop|A|airdrop|0|AirDrop (Mosey-only on S23 base): Quick Share > Share with Apple devices using Google's Mosey on the stock qca6490 Wi-Fi stack (no Wi-Fi driver swap; 20 MB download; experimental on S23 base)
 hotspot6g|A|-|0|6 GHz hotspot: Mobile Hotspot > Band offers 6 GHz (Wi-Fi 6E, 160 MHz); the country isn't changed, so Samsung Wallet keeps working
 camextras|B|-|0|Camera extras: Director's view (front + back at once) and Super steady horizontal lock
 wideflash|B|-|0|Flash on 0.6x ultrawide: Photo flash and Video torch on the ultrawide lens, plus its Camera Assistant menu
@@ -196,10 +197,15 @@ if [ -n "$probe" ]; then
 else
   gms=$(sh_ 'dumpsys package com.google.android.gms | grep -m1 versionCode' | grep -oE 'versionCode=[0-9]+' | cut -d= -f2) || true
   can_airdrop=1; why_airdrop=""
-  k_ok=0; for f in $AIRDROP_FW; do if [ "$kernel" = "$AIRDROP_KBASE$f" ]; then k_ok=1; fi; done
-  # the custom-kernel opt-in (kernel_override in device/tweaks.sh)
-  case "$kernel" in 5.15.*-android13-*) if [ "$(sh_ 'su -c "[ -f /data/adb/s23tweaks/allow-any-kernel ] && echo y"')" = y ] && [[ " $AIRDROP_FW " == *" $build "* ]]; then k_ok=1; fi ;; esac
-  [ $k_ok = 1 ] || { can_airdrop=0; why_airdrop="needs firmware ${AIRDROP_FW// /, } (this phone runs $build)"; }
+  if [ "$(sh_ '[ -f /vendor_dlkm/lib/modules/qca_cld3_kiwi_v2.ko ] && echo y')" != y ]; then
+    # S23 base (qca6490): Mosey-only AirDrop uses stock Wi-Fi stack; only needs IMoseyService policy
+    sh_ 'grep -q IMoseyService /system_ext/etc/selinux/system_ext_service_contexts 2>/dev/null' || { can_airdrop=0; why_airdrop="this firmware has no Mosey SELinux policy in /system_ext"; }
+  else
+    k_ok=0; for f in $AIRDROP_FW; do if [ "$kernel" = "$AIRDROP_KBASE$f" ]; then k_ok=1; fi; done
+    # the custom-kernel opt-in (kernel_override in device/tweaks.sh)
+    case "$kernel" in 5.15.*-android13-*) if [ "$(sh_ 'su -c "[ -f /data/adb/s23tweaks/allow-any-kernel ] && echo y"')" = y ] && [[ " $AIRDROP_FW " == *" $build "* ]]; then k_ok=1; fi ;; esac
+    [ $k_ok = 1 ] || { can_airdrop=0; why_airdrop="needs firmware ${AIRDROP_FW// /, } (this phone runs $build)"; }
+  fi
   [ "${gms:-0}" -ge 261125000 ] || { can_airdrop=0; why_airdrop="needs Google Play services 26.11 or newer"; }
   # callrec edits the phone's own carrier config (any sales code); india swaps in the INS files of One UI 9
   can_rec=1; why_rec=""

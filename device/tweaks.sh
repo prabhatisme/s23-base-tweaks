@@ -70,8 +70,8 @@ lock_alive() { lp=$(cat $APPLY_LOCK/pid 2>/dev/null); [ -n "$lp" ] && kill -0 "$
 # or two while it follows an apply (it used to run a whole probe for the one answer), so it's answered here,
 # before the rest of the script is read.
 [ "$1" = applying ] && { if lock_alive; then echo 1; else echo 0; fi; exit 0; }
-STAYS_TILL_REBOOT="battery india callrec vulkan audioeraser colortone highlights galaxyai settingssearch hideksu profps"
-TWEAK_IDS="battery features callrec india hotspot6g display vulkan audioeraser colortone galaxyai highlights camextras settingssearch bargein callscreen hideksu weather wideflash prowbtint zoomrocker videosoftening afcontrol aelimit slowmoaf extstorage anamorphic profps dual5g nronly natroam rambler nowbriefnews usbncm applehotspot lmkfix netspeed nosecure"
+STAYS_TILL_REBOOT="airdrop battery india callrec vulkan audioeraser colortone highlights galaxyai settingssearch hideksu profps"
+TWEAK_IDS="airdrop battery features callrec india hotspot6g display vulkan audioeraser colortone galaxyai highlights camextras settingssearch bargein callscreen hideksu weather wideflash prowbtint zoomrocker videosoftening afcontrol aelimit slowmoaf extstorage anamorphic profps dual5g nronly natroam rambler nowbriefnews usbncm applehotspot lmkfix netspeed nosecure"
 GMS_MIN=261125000                            # Play services 26.11, the first with Mosey support
 QS_PKG=com.samsung.android.app.sharelive      # Quick Share: AirDrop is its "Share with Apple devices"
 # Firmware the AirDrop/Wi-Fi 7 kernel modules are checked against (one line each, read by customize.sh).
@@ -100,6 +100,13 @@ CFG80211_KO=/vendor_dlkm/lib/modules/cfg80211.ko
 cfg80211_vermagic() { grep -a -o -m1 'vermagic=[^ ]*' $CFG80211_KO 2>/dev/null | head -n 1 | cut -d= -f2; }
 cfg80211_stock() { case "$(cfg80211_vermagic)" in "$AIRDROP_KBASE"*) return 0 ;; esac; return 1; }
 STOCK_KO=/vendor_dlkm/lib/modules/qca_cld3_kiwi_v2.ko
+# S23 base (qca6490) has no kiwi_v2.ko: run Mosey-only AirDrop without touching the stock Wi-Fi driver.
+MOSEY_ONLY=0; [ -f $STOCK_KO ] || MOSEY_ONLY=1
+mosey_capable() {
+  [ -f /system_ext/etc/selinux/system_ext_service_contexts ] &&
+    grep -q IMoseyService /system_ext/etc/selinux/system_ext_service_contexts 2>/dev/null &&
+    grep -q mosey_server_exec /system_ext/etc/selinux/system_ext_file_contexts 2>/dev/null
+}
 FF=/system/etc/floating_feature.xml
 CF=/system/cameradata/camera-feature.xml
 # Files made on the phone (edited configs) that binds point at, on storage: one folder per boot, since a
@@ -125,7 +132,8 @@ AIR=$PL/airdrop                              # the airdrop/wifi7 download: kerne
 # is used first. "tweak:md5" lines are per stock file: only the one whose md5 matches this phone's is
 # fetched (hideksu: one patched services.jar per stock services.jar, see hks_row).
 PAYLOAD_URL=https://github.com/dtechterminal/s23-ultra-tweaks/releases/download/payloads-S918WVLU8GZIF
-PAYLOADS="hideksu:30d17f5d60b0d42585b97a94412f6e12 hideksu-S918WVLU8GZIF-3.tar.gz f94a5d36888ef9e6d48b79edfab9de494610579c894ceafb3c99497f3bb3add1
+PAYLOADS="airdrop airdrop-S918WVLU8GZIF-2.tar.gz deed1ee54334dbbf6086d2aa0d194183006826913a662900377f3760d7966e1c
+hideksu:30d17f5d60b0d42585b97a94412f6e12 hideksu-S918WVLU8GZIF-3.tar.gz f94a5d36888ef9e6d48b79edfab9de494610579c894ceafb3c99497f3bb3add1
 hideksu:7dc62286f9f0675f84459943cdc397b6 hideksu-7dc62286-3.tar.gz c8ce76c034193be6688edfcbf2a84dbb526a6117101f3921b6d386eac522c62f
 hideksu:c438dd27a76486855d01e74379e13b5d hideksu-c438dd27-3.tar.gz 8613b381d3ce99ed7b7bf3c2ea17522e12e211ebecf4770800db4de95f35b48b
 hideksu:80e4e864af2fb04dc0290a00d639821d hideksu-80e4e864-3.tar.gz 8a4e365663cf2afe2baab7dab87911df01e6dd8b8bb007996c770f05550cf4c7
@@ -711,6 +719,7 @@ wonder_load() {
 
 airdrop_kernel() {
   A=$AIR
+  if [ "$MOSEY_ONLY" = 1 ]; then log "airdrop: Mosey-only (qca6490), stock Wi-Fi driver and firmware left untouched"; AK_LOADED=1; return 0; fi
   if [ -d /sys/module/wonder ] && [ -d /sys/module/bwfix ]; then log "airdrop: kernel side already loaded"; AK_LOADED=1; return 0; fi
   # An earlier apply in this boot swapped in the S24 driver but wonder didn't load: load just wonder
   if [ -d /sys/module/bwfix ] && [ -d /sys/module/kiwi_v2 ] && mounted /vendor/firmware/kiwi overlay; then
@@ -1062,7 +1071,8 @@ airdrop_post() {
   touch /apex/apex-info-list.xml
   # "running X || (...) &" put the whole list in the background: a copy of this shell (named "tweaks.sh apply
   # <picks>" in ps) stayed behind waiting on each daemon for the rest of the boot. Only the daemon goes now.
-  for dn in loop guard moseyheal; do
+  ap_dns="loop guard moseyheal"; [ "$MOSEY_ONLY" = 1 ] && ap_dns="loop moseyheal"
+  for dn in $ap_dns; do
     running $dn || { (exec setsid sh $D/tweaks.sh $dn </dev/null >/dev/null 2>&1) & }
   done
   n=20; until service check com.google.android.moseyservice.IMoseyService/default | grep -q found; do
@@ -4340,6 +4350,16 @@ gms_code() {
 why_not() {
   case "$model" in SM-S911*|SM-S918*) ;; *) echo "this is for the Galaxy S23 / S23 Ultra (SM-S911* / SM-S918*), not $model"; return ;; esac
   case $1 in
+    airdrop)
+      if [ "$MOSEY_ONLY" = 1 ]; then
+        mosey_capable || { echo "this firmware has no Mosey SELinux policy in /system_ext"; return; }
+      else
+        kernel_supported || { echo "needs firmware $(echo $AIRDROP_FW | sed 's/ /, /g') (this phone runs $build)"; return; }
+        if ! kernel_stock && ! cfg80211_stock; then
+          echo "this kernel ships its own Wi-Fi stack (cfg80211.ko built for $(cfg80211_vermagic | grep . || echo "an unknown kernel"), not $AIRDROP_KBASE*), which the S24 Wi-Fi driver can't register with; the 6 GHz hotspot still works"; return
+        fi
+      fi
+      [ "${gms:-0}" -ge $GMS_MIN ] || echo "needs Google Play services 26.11 or newer" ;;
     callrec|india)
       [ -f "$CSCF" ] || { echo "can't find this phone's carrier config (mdc.system.path is '$CSYS')"; return; }
       if [ $1 = india ]; then
@@ -4450,6 +4470,7 @@ qk_save() {   # at the end of an apply that finished: what the next one compares
 }
 is_on() {
   case $1 in
+    airdrop) if [ "$MOSEY_ONLY" = 1 ]; then bound /system_ext/bin; else [ -d /sys/module/wonder ] && bound /system_ext/bin; fi ;;
     battery) mounted /sys/class/power_supply tmpfs ;;
     features) bound $FF && grep -q SETTINGS_SUPPORT_AUTO_POWER_ON_OFF $FF 2>/dev/null ;;
     india) bound $CSCF && grep -q '<SalesCode>INS<' $CSCF 2>/dev/null ;;

@@ -2,18 +2,19 @@
 
 **A cleaned, Galaxy S23 base-compatible port of `dtechterminal/s23-ultra-tweaks` (`v1.8.22`) for the Samsung Galaxy S23 (`SM-S911B` / `dm1q`, Android 17 / One UI 9.0, `S911BXXSAGZK4`).**
 
-All **12 S23 Ultra-only / incompatible tweaks have been removed**, leaving **37 verified S23-compatible tweaks** you can toggle from one WebUI page or from your computer. Nothing is flashed to system partitions, your bootloader stays locked, Knox stays `0x0`, and a normal reboot returns the phone to stock.
+All **11 S23 Ultra-only / incompatible tweaks have been removed**, and **Mosey-only AirDrop for `qca6490`** has been ported in (leaving your stock Wi-Fi driver untouched), giving you **38 S23-compatible tweaks** you can toggle from one WebUI page or from your computer. Nothing is flashed to system partitions, your bootloader stays locked, Knox stays `0x0`, and a normal reboot returns the phone to stock.
 
-[📖 Full guide for all 37 tweaks](docs/GUIDE.md) · [📝 Changelog](CHANGELOG.md) · [🤖 Build for another firmware](AGENTS.md)
+[📖 Full guide for all 38 tweaks](docs/GUIDE.md) · [📝 Changelog](CHANGELOG.md) · [🤖 Build for another firmware](AGENTS.md)
 
 **What's new:**
-- **v1.8.22**: Galaxy S23 base (`SM-S911B`, `S911BXXSAGZK4`) port—removed 12 S23 Ultra-only/incompatible tweaks, added pre-built `S911BXXSAGZK4` patches (`hideksu`, `colortone`, `highlights`, `profps`), and updated WebUI, `install.sh`, and `docs/GUIDE.md` to match the 37 compatible tweaks. [All changes](CHANGELOG.md)
+- **v1.8.22**: Galaxy S23 base (`SM-S911B`, `S911BXXSAGZK4`) port—removed 11 S23 Ultra-only/incompatible tweaks, ported **Mosey-only AirDrop** for the S23 base `qca6490` Wi-Fi chip (no Wi-Fi driver swap), added pre-built `S911BXXSAGZK4` patches (`hideksu`, `colortone`, `highlights`, `profps`), renamed the module zip to `s23-base-tweaks-v1.8.22.zip`, and updated WebUI, `install.sh`, and `docs/GUIDE.md` to match all 38 tweaks. [All changes](CHANGELOG.md)
 
 ---
 
-## ✨ What's included (37 S23-compatible tweaks)
+## ✨ What's included (38 S23-compatible tweaks)
 
-### 📶 Connectivity & Hotspot (3)
+### 📶 Connectivity & Hotspot (4)
+- **AirDrop with iPhones & Macs — Mosey-only (`airdrop`, experimental on S23 base)**: Quick Share → **Share with Apple devices** using Google's Mosey stack (`MoseyApp.apk`, `mosey_server`, `libmosey_daemon_ffi.so`, and Play services Nearby flags) layered into `/system_ext` on top of the S23 base phone's stock `qca6490` Wi-Fi driver and firmware (no Wi-Fi driver swap; downloads the 20 MB upstream payload once).
 - **6 GHz Mobile Hotspot** (`hotspot6g`): Wi-Fi 6E 160 MHz hotspot without changing your region/CSC.
 - **USB tethering for Macs** (`usbncm`): CDC-NCM USB tethering that works natively on macOS, Linux, and Windows 11 with no drivers.
 - **iPhone-style hotspot beacon** (`applehotspot`): macOS treats your hotspot as metered (Low Data Mode) to stop heavy background downloads.
@@ -41,10 +42,10 @@ All **12 S23 Ultra-only / incompatible tweaks have been removed**, leaving **37 
 ### 📱 SIMs & Carriers (5)
 - **Call recording** (`callrec`), **Dual SIM 5G** (`dual5g`), **LTE-only / 5G-only network modes** (`nronly`), **India national roaming fix** (`natroam`), and **India CSC config** (`india`, for non-INS `SM-S911*` models).
 
-### 🚫 Removed (12 S23 Ultra-only / incompatible tweaks)
+### 🚫 Removed (11 S23 Ultra-only / incompatible tweaks)
 These were removed so new S23 users cannot accidentally enable broken or Ultra-only features:
-- **Wi-Fi 7 (`wifi7`, `wifi7icon`)**: S23 base uses Qualcomm `qca6490` (Wi-Fi 6E), not the S23 Ultra's Wi-Fi 7 chip.
-- **AirDrop (`airdrop`) & Watch retry (`wearretry`)**: Upstream's AirDrop loads S24 `kiwi_v2.ko`, which cannot load on `qca6490` (and `wearretry` depends on that download). For S23 base AirDrop, use the separate `qca6490` Mosey-only module from `tarun0/s23-base-tweaks`.
+- **Wi-Fi 7 (`wifi7`, `wifi7icon`)**: S23 base uses Qualcomm `qca6490` (Wi-Fi 6E), not the S23 Ultra's WCN7850 Wi-Fi 7 chip.
+- **Watch retry (`wearretry`)**: Targets the S23 Ultra `kiwi_v2.ko` stack.
 - **Charging watts (`chargewatts`)**: Not built for `S911BXXSAGZK4` `SystemUI.apk` (requires Android SDK `android.jar` + `d8`).
 - **7 Ultra/unverified camera HAL tweaks (`camerahdr`, `hdr2023`, `tenbit`, `autoframe`, `logvideo`, `camlab`, `uhd60lenses`)**: Target S23 Ultra camera HAL binaries/10× periscope lens or are unverified on `dm1q`.
 
@@ -61,7 +62,7 @@ These were removed so new S23 users cannot accidentally enable broken or Ultra-o
 - **3 Golden Rules for First-Timers:**
   1. **Back up** important photos, chats, and 2FA/authenticator codes first.
   2. **Keep Auto-Start OFF while testing** (**More options → Turn features back on after a restart** = OFF). That way a simple reboot always restores a clean stock phone.
-  3. **Start small:** Test `battery` and `hideksu` first before enabling larger tweaks.
+  3. **Start small:** Test `battery` and `hideksu` first before enabling larger tweaks like `airdrop` or `galaxyai`.
 
 ---
 
@@ -75,14 +76,14 @@ These were removed so new S23 users cannot accidentally enable broken or Ultra-o
 ## 📦 Step-by-Step Installation & Safe Testing
 
 ### Step 1: Build or get the module zip
-On your Mac/Linux computer inside this repo:
+Download `s23-base-tweaks-v1.8.22.zip` from the latest GitHub release of `prabhatisme/s23-base-tweaks`, or build it from this repo on macOS/Linux:
 ```bash
 bash module/build.sh
 ```
 This validates the repo and creates `out/s23-base-tweaks-v1.8.22.zip`.
 
 ### Step 2: Prepare the `hideksu` payload (`SM-S911B` `S911BXXSAGZK4`)
-Shared S24 payloads (`audioeraser`, `galaxyai`, `colortone`, `settingssearch`, `callscreen`) download automatically from upstream's `payloads-S918WVLU8GZIF` release.
+Shared payloads (`airdrop`, `audioeraser`, `galaxyai`, `colortone`, `settingssearch`, `callscreen`) download automatically from upstream's `payloads-S918WVLU8GZIF` release.
 
 Because `hideksu-a9adf75e.tar.gz` (SHA-256 `e0671cd1c7e4f4f8db4bb6d4fb5d4f28336df2ae3c046082aa951b0778e32ced`) is built specifically for `SM-S911B` `S911BXXSAGZK4`, provide it using **one** of these methods:
 - **Option A (Computer ADB installer — easiest for first test):**
@@ -100,7 +101,7 @@ Because `hideksu-a9adf75e.tar.gz` (SHA-256 `e0671cd1c7e4f4f8db4bb6d4fb5d4f28336d
 3. Turn ON only **Battery health** (`battery`) and **HideKSU** (`hideksu`), then tap **Apply**.
 4. Wait ~20–30 seconds while Android restarts the framework once (screen goes black briefly).
 5. Verify **Settings → Battery → Battery information** shows health/cycles, and check that your banking/UPI apps open normally.
-6. Once comfortable, enable any other tweaks you want from the 37 available options. Only enable auto-start after you have verified your chosen set.
+6. Once comfortable, enable any other tweaks you want from the 38 available options (including `airdrop`). Only enable auto-start after you have verified your chosen set.
 
 ---
 
@@ -109,8 +110,9 @@ Because `hideksu-a9adf75e.tar.gz` (SHA-256 `e0671cd1c7e4f4f8db4bb6d4fb5d4f28336d
 - **Quick temporary revert:** Just **reboot your phone normally** (with auto-start OFF). Every in-memory tweak disappears and the phone boots clean stock.
 - **Full removal:**
   1. If you enabled `dual5g`, `callscreen`, `nowbriefnews`, `usbncm`, `netspeed`, or `natroam`, turn them OFF in the WebUI and tap **Apply** once so their persistent settings/apps are cleanly restored.
-  2. Open **KernelSU → Modules**, remove the module, and **Reboot**.
-  3. Uninstall DFRoot and KernelSU Manager if you no longer want temporary root.
+  2. If you enabled `airdrop`, tap **More options → Remove AirDrop's Play services settings** (or run `tweaks.sh unflag`) before removing the module.
+  3. Open **KernelSU → Modules**, remove the module, and **Reboot**.
+  4. Uninstall DFRoot and KernelSU Manager if you no longer want temporary root.
 
 ---
 
@@ -128,7 +130,7 @@ Because `hideksu-a9adf75e.tar.gz` (SHA-256 `e0671cd1c7e4f4f8db4bb6d4fb5d4f28336d
 ## 📚 Credits & License
 
 - Upstream project: `dtechterminal/s23-ultra-tweaks` (`v1.8.22`)
-- S23 base (`qca6490`) reference: `tarun0/s23-base-tweaks`
+- S23 base (`qca6490`) Mosey-only AirDrop reference: `tarun0/s23-base-tweaks`
 - Fork maintained at: `prabhatisme/s23-base-tweaks`
 
 GPL-2.0. Not affiliated with Samsung, Google, Qualcomm, or Apple. [Legal details](docs/GUIDE.md#legal).
