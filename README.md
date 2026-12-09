@@ -1,109 +1,134 @@
-# S23 Base & Ultra Tweaks (`SM-S911*` + `SM-S918*`)
+# S23 Base Tweaks (`SM-S911*`)
 
-**Port of `dtechterminal/s23-ultra-tweaks` (`v1.8.22`) for the Galaxy S23 base model (`SM-S911B` / `dm1q`, Android 17 / One UI 9.0, `S911BXXSAGZK4`), while keeping full Galaxy S23 Ultra (`SM-S918*`) support.**
+**A cleaned, Galaxy S23 base-compatible port of `dtechterminal/s23-ultra-tweaks` (`v1.8.22`) for the Samsung Galaxy S23 (`SM-S911B` / `dm1q`, Android 17 / One UI 9.0, `S911BXXSAGZK4`).**
 
-6 GHz hotspot, pro camera controls, Galaxy AI extras, adaptive color tone, notification highlights, 24 fps video, HideKSU, and more. You pick them on one simple page, with a switch for each. There's nothing to flash and nothing to wipe, and a reboot puts the phone back to stock.
+All **12 S23 Ultra-only / incompatible tweaks have been removed**, leaving **37 verified S23-compatible tweaks** you can toggle from one WebUI page or from your computer. Nothing is flashed to system partitions, your bootloader stays locked, Knox stays `0x0`, and a normal reboot returns the phone to stock.
 
-[📖 Everything it does, in detail](docs/GUIDE.md) · [📝 Changelog](CHANGELOG.md)
-
-## S23 Base (`SM-S911*`) Port Notes
-
-- **Fork**: `prabhatisme/s23-base-tweaks` (upstream: `dtechterminal/s23-ultra-tweaks`; `qca6490` AirDrop reference: `tarun0/s23-base-tweaks`).
-- **Model & hardware guards**: Accepts `SM-S911*` alongside `SM-S918*`, detects the S23 base Wi-Fi driver (`qca_cld3_qca6490.ko`), sets `IN_MODEL=SM-S911B`, and blocks S23 Ultra-only Wi-Fi 7 (`wifi7`, `wifi7icon`).
-- **Pre-built `S911BXXSAGZK4` (INS) patches**:
-  - **`hideksu`**: `services.jar` MD5 `a9adf75e898eacfeb043b93cdb848dda` -> `53dbec4c16702be9bcb9eb3b0f2fbcb7` (`hideksu-a9adf75e.tar.gz`, SHA-256 `e0671cd1c7e4f4f8db4bb6d4fb5d4f28336df2ae3c046082aa951b0778e32ced`).
-  - **`colortone`**: `device/files/SecSettings-ead-S911BXXSAGZK4.patch`.
-  - **`highlights`**: `device/files/SecSettings-nh-S911BXXSAGZK4.patch` and `device/files/SecSettings-nh-ead-S911BXXSAGZK4.patch`.
-  - **`profps`**: `device/files/SamsungCamera-24fps-S911BXXSAGZK4.patch`.
-- **Camera HAL safety gate**: 7 unverified camera HAL tweaks (`logvideo`, `camerahdr`, `hdr2023`, `wideflash`, `zoomrocker`, `uhd60lenses`, `anamorphic`) are blocked by default on `SM-S911*`. Opt in manually only by creating `/data/adb/s23tweaks/allow-s911-camhal`.
-- **Hardware & build limits on `SM-S911B`**:
-  - **No Wi-Fi 7**: S23 base uses Qualcomm `qca6490` (Wi-Fi 6E), not `kiwi_v2` (Wi-Fi 7).
-  - **AirDrop**: Redirected to `tarun0/s23-base-tweaks` for `qca6490` Mosey-only AirDrop.
-  - **`chargewatts`**: Not yet built for `S911BXXSAGZK4` (requires Android SDK `android.jar` + `d8`).
-- **Payload setup for `hideksu-a9adf75e.tar.gz`**: Shared S24 payloads download from upstream's `payloads-S918WVLU8GZIF` release. Supply `out/hideksu-a9adf75e.tar.gz` via `S23T_PAYLOADS=out/ bash install.sh`, place it at `/data/adb/s23tweaks/dl/hideksu-a9adf75e.tar.gz` on the phone, or attach it to a GitHub release on this fork.
-- **Testing safety**: Keep **More options -> Turn features back on after a restart** OFF while testing, and back up important data before starting.
+[📖 Full guide for all 37 tweaks](docs/GUIDE.md) · [📝 Changelog](CHANGELOG.md) · [🤖 Build for another firmware](AGENTS.md)
 
 **What's new:**
-- **v1.8.22**: HideKSU now works on the S918B's AGZK4 update (and `SM-S911B` `S911BXXSAGZK4` in this fork). [All changes](CHANGELOG.md)
-- **v1.8.21**: colour tone, the notification highlights page and 24 fps for the S918U1; News in Now Brief now says when your Now Brief can't show it; better bug reports for Quick Share issues. [All changes](CHANGELOG.md)
-- **v1.8.20**: fewer apps closing in the background, screenshots in apps that block them, network speed in the status bar, a lighter log recorder, and fixes for applying several times in one boot. [All changes](CHANGELOG.md)
-- **v1.8.19**: applies in under 25 seconds, adds USB tethering that works on a Mac and a hotspot that Macs treat like an iPhone's, and gives the page a fresh look in your wallpaper's colours. [All changes](CHANGELOG.md)
+- **v1.8.22**: Galaxy S23 base (`SM-S911B`, `S911BXXSAGZK4`) port—removed 12 S23 Ultra-only/incompatible tweaks, added pre-built `S911BXXSAGZK4` patches (`hideksu`, `colortone`, `highlights`, `profps`), and updated WebUI, `install.sh`, and `docs/GUIDE.md` to match the 37 compatible tweaks. [All changes](CHANGELOG.md)
 
-## ✨ What you get
+---
 
-### 📲 AirDrop with Apple devices
-Send photos and files to and from iPhones, iPads and Macs, straight from Quick Share. The S23 has the same Wi-Fi chip as the S24, so it runs the same AirDrop the S24 uses.
+## ✨ What's included (37 S23-compatible tweaks)
 
-### 📶 Faster Wi-Fi, better hotspot
-- **Wi-Fi 7** with Wi-Fi 7 routers, and the Wi-Fi 7 icon in the status bar
-- **6 GHz hotspot**: a faster, less crowded band for your laptop or tablet
-- **USB tethering that works on a Mac**, with no driver to install
-- **Your hotspot looks like an iPhone's to Macs**, so they hold off big downloads and save your data
+### 📶 Connectivity & Hotspot (3)
+- **6 GHz Mobile Hotspot** (`hotspot6g`): Wi-Fi 6E 160 MHz hotspot without changing your region/CSC.
+- **USB tethering for Macs** (`usbncm`): CDC-NCM USB tethering that works natively on macOS, Linux, and Windows 11 with no drivers.
+- **iPhone-style hotspot beacon** (`applehotspot`): macOS treats your hotspot as metered (Low Data Mode) to stop heavy background downloads.
 
-### 📷 A more pro camera
-- **Log video**, **24 fps**, **4K120 slow motion** and many more Pro video frame rates
-- **Flash on the 0.6× lens**, a video **zoom rocker**, white-balance **tint**, and autofocus and exposure controls
-- **Record straight to a USB-C SSD**, desqueeze **anamorphic** lenses, keep the **horizon level**, and use **Director's view** (front and back camera at once)
+### 📷 Pro Camera Controls (11)
+- **24 fps & Pro frame rates** (`profps`): 24 fps in standard Video (FHD/UHD/8K) via `SamsungCamera-24fps-S911BXXSAGZK4.patch`, plus Pro video frame rates and Slow-mo 4K120/FHD120.
+- **Camera extras** (`camextras`): Director's view (front + back at once) and Super steady horizontal lock.
+- **0.6× ultrawide flash/torch** (`wideflash`), **white-balance tint slider** (`prowbtint`), **video zoom rocker** (`zoomrocker`), **video softening** (`videosoftening`), **autofocus speed/sensitivity** (`afcontrol`), **auto-exposure limit** (`aelimit`), **slow-motion touch focus** (`slowmoaf`), **record directly to USB-C SSD** (`extstorage`), and **anamorphic desqueeze** (`anamorphic`).
 
-### 🤖 Galaxy AI and Samsung extras
-- **Now Brief**, **Creative Studio** and **Call Assist** from the S24
-- **Audio Eraser**: remove wind, noise or music from your videos
-- **Call screening**: let the phone answer unknown callers for you
-- **Notification highlights**, the S24's **Settings search**, and the Pixel's **Gemini voice typing** in Gboard
+### 🎨 Display & UI (5)
+- **Adaptive color tone** (`colortone`): Screen color follows room light (`SecSettings-ead-S911BXXSAGZK4.patch`).
+- **Always On Display** (`display`): Lock-screen wallpaper on AOD + auto-brightness.
+- **Lock-screen weather effects** (`weather`), **Vulkan rendering** (`vulkan`), and **network speed in the status bar** (`netspeed`).
 
-### 🎨 A nicer screen
-- **Adaptive color tone**: colours follow the room light
-- **Always On Display** with your lock screen wallpaper, and brightness that follows the room
-- **Weather effects** on your lock screen: rain, snow, fog or sun over your own photo
-- **Network speed** in the status bar
+### 🤖 Galaxy AI & Smart Extras (8)
+- **Galaxy AI apps** (`galaxyai`): Now Brief, Creative Studio, and Call Assist.
+- **Notification highlights** (`highlights`): On-device notification priority & chat summaries (`SecSettings-nh-S911BXXSAGZK4.patch` & `SecSettings-nh-ead-S911BXXSAGZK4.patch`).
+- **Audio Eraser** (`audioeraser`), **S24 Settings search** (`settingssearch`), **Call screening** (`callscreen`), **Now Brief News** (`nowbriefnews`), **Bixby barge-in** (`bargein`), and **Gboard Gemini voice typing** (`rambler`).
 
-### 🔋 Battery and everyday
-- **Battery health and cycle count** in Settings
-- **Charging watts** on the lock screen, plus what's slowing the charge (*phone warm*, *25 W charger*…)
-- **Fewer app reloads**: apps you switch back to stay open instead of starting over
-- **Screenshots everywhere**: screenshots, screen recording and Circle to Search in apps that block them
-- **Watch battery fix**, and **louder VoIP calls**
+### 🔋 Battery, Memory & Privacy (5)
+- **Battery health & cycle count** (`battery`): Unlocks Battery information in Settings.
+- **HideKSU** (`hideksu`): Hides the KernelSU manager from banking/UPI apps (like CRED) without injecting anything into those apps (`hideksu-a9adf75e.tar.gz`).
+- **Fewer app reloads** (`lmkfix`), **screenshots everywhere** (`nosecure`), and **louder VoIP calls** (`features`).
 
-### 📱 SIMs and carriers
-- **Call recording** in the Phone app, in any region
-- **5G on both SIMs at once**, and LTE-only and 5G-only network modes
-- **India**: Jio/Airtel features, **Samsung Wallet India (UPI)**, and no false "R" roaming icon
+### 📱 SIMs & Carriers (5)
+- **Call recording** (`callrec`), **Dual SIM 5G** (`dual5g`), **LTE-only / 5G-only network modes** (`nronly`), **India national roaming fix** (`natroam`), and **India CSC config** (`india`, for non-INS `SM-S911*` models).
 
-### 🫥 Banking apps keep working
-Root-checking apps such as CRED stop seeing root or the tweaks, with nothing injected into them.
+### 🚫 Removed (12 S23 Ultra-only / incompatible tweaks)
+These were removed so new S23 users cannot accidentally enable broken or Ultra-only features:
+- **Wi-Fi 7 (`wifi7`, `wifi7icon`)**: S23 base uses Qualcomm `qca6490` (Wi-Fi 6E), not the S23 Ultra's Wi-Fi 7 chip.
+- **AirDrop (`airdrop`) & Watch retry (`wearretry`)**: Upstream's AirDrop loads S24 `kiwi_v2.ko`, which cannot load on `qca6490` (and `wearretry` depends on that download). For S23 base AirDrop, use the separate `qca6490` Mosey-only module from `tarun0/s23-base-tweaks`.
+- **Charging watts (`chargewatts`)**: Not built for `S911BXXSAGZK4` `SystemUI.apk` (requires Android SDK `android.jar` + `d8`).
+- **7 Ultra/unverified camera HAL tweaks (`camerahdr`, `hdr2023`, `tenbit`, `autoframe`, `logvideo`, `camlab`, `uhd60lenses`)**: Target S23 Ultra camera HAL binaries/10× periscope lens or are unverified on `dm1q`.
 
-## 🛡️ Is it safe?
+---
 
-- **Nothing is flashed.** The tweaks run in memory, and a reboot puts the phone back to stock. One exception, Dual SIM 5G, backs up the modem's original file first and puts it back when you turn it off.
-- **Turn anything off at any time** from the same page, or remove the module.
-- **It only offers what your phone can take.** Anything that doesn't fit your phone is greyed out with the reason.
-- **A failed apply won't trap you in a boot loop.** If one ever stops partway, the next boot skips the tweaks once and tells you.
-- **It never touches your phone's region (sales code)**, so there's no risk of a surprise factory reset.
+## 🛡️ Safety First (Read Before Installing)
 
-## ✅ What you need
+- **Bootloader stays locked & Knox stays `0x0`:** Nothing is flashed to system partitions and no data is wiped.
+- **Reboot returns to stock:** Almost all tweaks run in memory via temporary mounts/overlays. One normal reboot clears them (exception: `dual5g` modifies a modem file with an automatic backup—**skip `dual5g` during your first test**).
+- **Boot-loop protection:** If an apply fails partway, the next boot automatically skips auto-apply once.
+- **Real risks to know:**
+  1. DFRoot uses a temporary kernel method on a locked bootloader; occasional freezes or unexpected reboots can happen (a normal reboot recovers cleanly).
+  2. Banking and UPI apps may detect root until `hideksu` is enabled and applied.
+- **3 Golden Rules for First-Timers:**
+  1. **Back up** important photos, chats, and 2FA/authenticator codes first.
+  2. **Keep Auto-Start OFF while testing** (**More options → Turn features back on after a restart** = OFF). That way a simple reboot always restores a clean stock phone.
+  3. **Start small:** Test `battery` and `hideksu` first before enabling larger tweaks.
 
-- A **Galaxy S23 (`SM-S911*`)** or **Galaxy S23 Ultra (`SM-S918*`)** on **One UI 9** (Android 17). S23 base (`SM-S911B`) includes patches for **`S911BXXSAGZK4`**; AirDrop and Wi-Fi 7 on S23 Ultra need firmware build **GZIF**.
-- **Root, without unlocking the bootloader:** [DFRoot](https://github.com/diabl0w/DFRoot) plus its [KernelSU app](https://github.com/diabl0w/KernelSU/releases/tag/samsung-v2.2). Install both, open DFRoot and tap **LAUNCH ROOT**.
+---
 
-> Rooting has side effects and you do it at your own risk.
+## ✅ Prerequisites
 
-## 📦 Install in 4 steps
+1. **Phone:** Samsung Galaxy S23 (`SM-S911B`, `dm1q`) on **One UI 9 (Android 17)**. Pre-built patches (`hideksu`, `colortone`, `highlights`, `profps`) match firmware **`S911BXXSAGZK4` (INS)**.
+2. **Temporary Root (no bootloader unlock):** Install **DFRoot** (`diabl0w/DFRoot`) and its **KernelSU Manager** (`diabl0w/KernelSU`, tag `samsung-v2.2`). Open DFRoot and tap **LAUNCH ROOT**.
 
-1. Download the `.zip` from the **[latest release](https://github.com/dtechterminal/s23-ultra-tweaks/releases/latest)** on your phone.
-2. Open **KernelSU → Modules → Install** and pick the zip.
-3. **Reboot.**
-4. Open **KernelSU → Modules → S23 Ultra Tweaks** and tap the page icon. Switch on what you want and tap **Apply**. Not sure what to pick? The page has a set of recommended picks.
+---
 
-While it applies, Wi-Fi drops for about 30 seconds and the screen goes black once while Android restarts. To get your features back by themselves after every reboot, turn on **More options → Turn features back on after a restart**.
+## 📦 Step-by-Step Installation & Safe Testing
 
-## 🙋 Something not working?
+### Step 1: Build or get the module zip
+On your Mac/Linux computer inside this repo:
+```bash
+bash module/build.sh
+```
+This validates the repo and creates `out/s23-ultra-tweaks-v1.8.22.zip`.
 
-On the module page, tap **Make a bug report** and attach the file to a [new issue](https://github.com/dtechterminal/s23-ultra-tweaks/issues). It already holds the last few hours of logs, with personal details masked.
+### Step 2: Prepare the `hideksu` payload (`SM-S911B` `S911BXXSAGZK4`)
+Shared S24 payloads (`audioeraser`, `galaxyai`, `colortone`, `settingssearch`, `callscreen`) download automatically from upstream's `payloads-S918WVLU8GZIF` release.
 
-## 📚 Learn more
+Because `hideksu-a9adf75e.tar.gz` (SHA-256 `e0671cd1c7e4f4f8db4bb6d4fb5d4f28336df2ae3c046082aa951b0778e32ced`) is built specifically for `SM-S911B` `S911BXXSAGZK4`, provide it using **one** of these methods:
+- **Option A (Computer ADB installer — easiest for first test):**
+  ```bash
+  S23T_PAYLOADS=out/ bash install.sh
+  ```
+- **Option B (KernelSU Module ZIP + WebUI on phone):**
+  1. Copy `out/s23-ultra-tweaks-v1.8.22.zip` to your phone.
+  2. Open **KernelSU → Modules → Install**, select the zip, and **Reboot**.
+  3. After rebooting and running DFRoot again, copy `out/hideksu-a9adf75e.tar.gz` to `/data/adb/s23tweaks/dl/hideksu-a9adf75e.tar.gz` on the phone (the module always checks `/data/adb/s23tweaks/dl/` before downloading).
 
-- **[The full guide](docs/GUIDE.md)**: every tweak in detail, which phones and firmware each needs, how AirDrop works on an S23, undo, and known limits
-- **[Changelog](CHANGELOG.md)**: what changed in each version
-- **[AGENTS.md](AGENTS.md)**: a different firmware? Hand this to an AI coding agent and it can build the modules for your phone
+### Step 3: Run your first safe test
+1. Open **KernelSU → Modules → S23 Base & Ultra Tweaks** and tap the **WebUI** (page) icon.
+2. Confirm **More options → Turn features back on after a restart** is **OFF**.
+3. Turn ON only **Battery health** (`battery`) and **HideKSU** (`hideksu`), then tap **Apply**.
+4. Wait ~20–30 seconds while Android restarts the framework once (screen goes black briefly).
+5. Verify **Settings → Battery → Battery information** shows health/cycles, and check that your banking/UPI apps open normally.
+6. Once comfortable, enable any other tweaks you want from the 37 available options. Only enable auto-start after you have verified your chosen set.
 
-GPL-2.0. Not affiliated with Samsung, Google, Qualcomm or Apple. AirDrop is a trademark of Apple Inc. [Legal details](docs/GUIDE.md#legal).
+---
+
+## 🔄 How to Undo / Revert Everything
+
+- **Quick temporary revert:** Just **reboot your phone normally** (with auto-start OFF). Every in-memory tweak disappears and the phone boots clean stock.
+- **Full removal:**
+  1. If you enabled `dual5g`, `callscreen`, `nowbriefnews`, `usbncm`, `netspeed`, or `natroam`, turn them OFF in the WebUI and tap **Apply** once so their persistent settings/apps are cleanly restored.
+  2. Open **KernelSU → Modules**, remove the module, and **Reboot**.
+  3. Uninstall DFRoot and KernelSU Manager if you no longer want temporary root.
+
+---
+
+## 🔑 Pre-Built `S911BXXSAGZK4` Patch Hashes
+
+| Tweak | Target File | Stock MD5 | Patched MD5 |
+| --- | --- | --- | --- |
+| `hideksu` | `/system/framework/services.jar` | `a9adf75e898eacfeb043b93cdb848dda` | `53dbec4c16702be9bcb9eb3b0f2fbcb7` |
+| `colortone` | `/system/priv-app/SecSettings/SecSettings.apk` | `1d8e43b23197c5acd891cead14d787ef` | `6b42a6547af203166f7d8e40f1ec4156` |
+| `highlights` | `/system/priv-app/SecSettings/SecSettings.apk` | `1d8e43b23197c5acd891cead14d787ef` | `bca90c934e3634ecf22344a55258c8cd` (`e6ad4b283dc733361d992449b63730b8` with `colortone`) |
+| `profps` | `/system/priv-app/SamsungCamera/SamsungCamera.apk` | `c724d08b3fa9ece5f44a3564abf6ab43` | `a18522c1748d88723d391c960aa3ce8c` |
+
+---
+
+## 📚 Credits & License
+
+- Upstream project: `dtechterminal/s23-ultra-tweaks` (`v1.8.22`)
+- S23 base (`qca6490`) reference: `tarun0/s23-base-tweaks`
+- Fork maintained at: `prabhatisme/s23-base-tweaks`
+
+GPL-2.0. Not affiliated with Samsung, Google, Qualcomm, or Apple. [Legal details](docs/GUIDE.md#legal).

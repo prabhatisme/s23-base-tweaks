@@ -125,15 +125,8 @@ while IFS='|' read -r t_id t_cat t_gate t_optin t_text; do
   ids+=("$t_id"); cat+=("$t_cat"); gate+=("$t_gate"); optin+=("$t_optin"); desc+=("$t_text")
 done <<'EOF'
 # >>> TWEAKS
-airdrop|A|airdrop|0|AirDrop: Quick Share > Share with Apple devices (S24 Wi-Fi driver + Google's Mosey; 20 MB download)
-wifi7|A|airdrop|0|Wi-Fi 7 multi-link (MLO) with Wi-Fi 7 routers: S24 wpa_supplicant + driver MLO settings (adds AirDrop)
 hotspot6g|A|-|0|6 GHz hotspot: Mobile Hotspot > Band offers 6 GHz (Wi-Fi 6E, 160 MHz); the country isn't changed, so Samsung Wallet keeps working
-logvideo|B|-|0|Log video: Log recording in Camera > Pro video
 camextras|B|-|0|Camera extras: Director's view (front + back at once) and Super steady horizontal lock
-camerahdr|B|-|0|Camera HDR processing: puts back the multi-frame and low-light HDR steps One UI 9 removed (untested; 21 MB download)
-hdr2023|B|-|1|2023 ArcSoft HDR: the HDR engines of One UI 6 instead of today's (hybrid + bracketed HDR; 28 MB download; pick it by number)
-autoframe|B|-|1|4K auto framing: the S24's UHD auto framing in video (reported to make the camera fail; pick it by number)
-tenbit|B|-|0|Front-camera 10-bit: apps can record 10-bit HDR (HLG10) video with the selfie cameras (patches a copy of the camera driver)
 wideflash|B|-|0|Flash on 0.6x ultrawide: Photo flash and Video torch on the ultrawide lens, plus its Camera Assistant menu
 prowbtint|B|-|0|White-balance tint in Pro: the Tint slider next to the colour temperature in Pro and Pro video
 zoomrocker|B|-|0|Video zoom rocker: the smooth zoom rocker/slider in the standard Video mode
@@ -144,7 +137,6 @@ slowmoaf|B|-|0|Touch focus in Slow motion: tap the viewfinder to focus while rec
 extstorage|B|-|0|Record to USB-C storage: record straight to a USB-C SSD or drive in every video mode
 anamorphic|B|-|0|Anamorphic desqueeze: Camera Assistant's 1.33x / 1.55x / 2.0x anamorphic lens desqueeze
 profps|B|-|0|Frame-rate unlocks: 24 fps in standard Video (FHD, UHD and 8K, rear and front); Pro video 4K/21:9 25/48/50/100/120, FHD 25/48/50/100, 8K 25 and the 10x super tele at 25/48/50; and Slow motion 4K120/FHD120 with the FHD240 menu entry rebuilt (24 fps and the 10x need a stock Samsung Camera the patch knows; the other rates are XML-only and work anywhere)
-uhd60lenses|B|-|0|4K60 on all lenses in Video: keeps the 0.6x, 1x, 3x and 10x lens buttons available at UHD 60 fps instead of a remosaic crop (experimental: no stabilization at 3x/10x, can freeze while zooming)
 display|C|-|0|Always On Display: lock screen wallpaper, and AOD brightness that follows the room light
 colortone|C|ct|0|Adaptive color tone: Settings > Display, the screen's colour follows the room light (1 MB download)
 vulkan|C|-|0|Vulkan rendering: apps draw with Vulkan instead of OpenGL
@@ -158,17 +150,13 @@ bargein|D|-|0|Bixby barge-in: talk over Bixby while it answers (untested)
 battery|E|-|0|Battery health page: Settings > Battery > Battery information shows health and cycles
 features|E|-|0|Extra settings: louder VoIP calls (and Auto power on/off on Chinese models)
 hideksu|E|ksu|0|HideKSU: hide the KernelSU root manager from apps, so root-aware apps like CRED stop crashing (patched services.jar; 12 MB download; needs the KernelSU manager installed)
-wearretry|E|-|0|Watch battery fix: Play services stops retrying a Galaxy Watch every few seconds while it's away or not answering (needs the AirDrop download; untested)
 callrec|F|rec|0|Call recording in the Samsung Phone app
 india|F|csc|0|India carrier config for Airtel/Jio SIMs: 'Use 5G standalone networks' switch, call recording, Smart IVR, message cards, plus Samsung Wallet India (UPI, DigiLocker, transit) and the 6 GHz hotspot by reporting the phone as the Indian model; reverts on reboot, the sales code on disk is untouched
 dual5g|F|-|0|Dual SIM 5G: 5G standalone on both SIMs at once instead of only the data SIM (adds your SIMs' country to the modem's 5G+5G list; stays until un-picked; the original is backed up first)
 nronly|F|-|0|Network mode: 'LTE only' and '5G only' for both SIMs (Settings > Connections > Mobile networks > Network mode; 5G only means standalone 5G, with no signal where there is none)
 natroam|F|-|0|India: no 'R' roaming icon on national roaming (an Airtel or Jio SIM from another circle counts as home; roaming abroad still shows)
 rambler|D|-|0|Gboard Rambler: the Pixel 10/11's Gemini voice typing that drops filler words and takes spoken edits (Gboard settings > Voice typing > Dictation type > Rambler)
-chargewatts|C|cw|1|Charging watts: the lock screen and Always On Display charging lines show the power going into the battery and what holds it back, e.g. 'Super fast charging 2.0: 63% • 10.8 W (phone warm)' (patched SystemUI, checked by MD5; AOD needs the built-in Always On Display 8.9.65.90; 9 MB download; pick it by number)
-wifi7icon|A|cw|1|Wi-Fi 7 status icon: a Wi-Fi 7 (802.11be) connection shows Samsung's own Wi-Fi 7 icon in the status bar instead of the Wi-Fi 6 one (the drawables and icon are already in SystemUI; this just lets WifiRepositoryImpl reach them). Same patched SystemUI as Charging watts, checked by MD5; experimental; pick it by number)
 nowbriefnews|D|nb|0|Now Brief news: Now Brief's News card (top stories for the SIM's country). Now Brief shows it only when Samsung News is installed, and the S23 has none, so this installs Samsung's own Samsung News from the Galaxy Store (36 MB; kept only if signed by Samsung). Stays after a reboot; unpicking uninstalls it. Audio Brief needs no tweak: Now Brief settings > Show Audio Brief button
-camlab|B|-|1|Camera lab (experimental): Super steady and Night hyperlapse in Hyperlapse, and Camera Assistant's DOF adapter correction (newer models' camera switches the S23's own Camera app has)
 usbncm|A|-|1|USB tethering for Macs: USB tethering uses CDC-NCM instead of Samsung's RNDIS, which macOS (and Linux, and Windows 11) drives without extra drivers; Windows 7/8 and many Windows 10 PCs need RNDIS, so leave it off there. While it's on, Samsung's USB tethering switch greys out with a MirrorLink note; unplug the cable to stop. The computer sees the phone under its own name (Settings > About phone > Name, read at each apply) from the next replug, not SAMSUNG_Android. Stays after a reboot; unpicking puts RNDIS back (tested with a Mac; pick it by number)
 applehotspot|A|-|1|Hotspot as an iPhone Personal Hotspot: the Mobile Hotspot adds Apple's Personal Hotspot element to its beacons, so a Mac (and iPhones and iPads) treats it as an iPhone hotspot: macOS marks the connection expensive and uses Low Data Mode, so less background traffic. Not Instant Hotspot (that needs an iPhone on your Apple Account). A small helper adds it at each hotspot start; turn the hotspot off and on once after applying (tested with a Mac; pick it by number)
 lmkfix|E|-|1|Fewer app reloads: Android's memory killer stops closing background apps every few seconds. Samsung's lmkd counts zram as if it held only as much as it uses (ratio 1), so it thinks swap is nearly full with gigabytes free; this sets its own swap_compression_ratio to 3 (zram measured at about 3x). Lasts until a reboot

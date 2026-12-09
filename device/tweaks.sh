@@ -70,8 +70,8 @@ lock_alive() { lp=$(cat $APPLY_LOCK/pid 2>/dev/null); [ -n "$lp" ] && kill -0 "$
 # or two while it follows an apply (it used to run a whole probe for the one answer), so it's answered here,
 # before the rest of the script is read.
 [ "$1" = applying ] && { if lock_alive; then echo 1; else echo 0; fi; exit 0; }
-STAYS_TILL_REBOOT="airdrop wifi7 battery india callrec vulkan audioeraser hdr2023 colortone highlights tenbit galaxyai settingssearch hideksu profps"
-TWEAK_IDS="airdrop battery features wearretry callrec india hotspot6g wifi7 display logvideo vulkan camerahdr hdr2023 audioeraser colortone galaxyai highlights camextras autoframe settingssearch bargein callscreen tenbit hideksu weather wideflash prowbtint zoomrocker videosoftening afcontrol aelimit slowmoaf extstorage anamorphic profps uhd60lenses dual5g nronly natroam rambler chargewatts wifi7icon nowbriefnews camlab usbncm applehotspot lmkfix netspeed nosecure"
+STAYS_TILL_REBOOT="battery india callrec vulkan audioeraser colortone highlights galaxyai settingssearch hideksu profps"
+TWEAK_IDS="battery features callrec india hotspot6g display vulkan audioeraser colortone galaxyai highlights camextras settingssearch bargein callscreen hideksu weather wideflash prowbtint zoomrocker videosoftening afcontrol aelimit slowmoaf extstorage anamorphic profps dual5g nronly natroam rambler nowbriefnews usbncm applehotspot lmkfix netspeed nosecure"
 GMS_MIN=261125000                            # Play services 26.11, the first with Mosey support
 QS_PKG=com.samsung.android.app.sharelive      # Quick Share: AirDrop is its "Share with Apple devices"
 # Firmware the AirDrop/Wi-Fi 7 kernel modules are checked against (one line each, read by customize.sh).
@@ -125,23 +125,17 @@ AIR=$PL/airdrop                              # the airdrop/wifi7 download: kerne
 # is used first. "tweak:md5" lines are per stock file: only the one whose md5 matches this phone's is
 # fetched (hideksu: one patched services.jar per stock services.jar, see hks_row).
 PAYLOAD_URL=https://github.com/dtechterminal/s23-ultra-tweaks/releases/download/payloads-S918WVLU8GZIF
-PAYLOADS="airdrop airdrop-S918WVLU8GZIF-2.tar.gz deed1ee54334dbbf6086d2aa0d194183006826913a662900377f3760d7966e1c
-logvideo logvideo-luts.tar.gz ed688855d75d9ff964a2f9f904cb7189b6adb897940fb61fe3a4c8049c73ecbe
-hideksu:30d17f5d60b0d42585b97a94412f6e12 hideksu-S918WVLU8GZIF-3.tar.gz f94a5d36888ef9e6d48b79edfab9de494610579c894ceafb3c99497f3bb3add1
+PAYLOADS="hideksu:30d17f5d60b0d42585b97a94412f6e12 hideksu-S918WVLU8GZIF-3.tar.gz f94a5d36888ef9e6d48b79edfab9de494610579c894ceafb3c99497f3bb3add1
 hideksu:7dc62286f9f0675f84459943cdc397b6 hideksu-7dc62286-3.tar.gz c8ce76c034193be6688edfcbf2a84dbb526a6117101f3921b6d386eac522c62f
 hideksu:c438dd27a76486855d01e74379e13b5d hideksu-c438dd27-3.tar.gz 8613b381d3ce99ed7b7bf3c2ea17522e12e211ebecf4770800db4de95f35b48b
 hideksu:80e4e864af2fb04dc0290a00d639821d hideksu-80e4e864-3.tar.gz 8a4e365663cf2afe2baab7dab87911df01e6dd8b8bb007996c770f05550cf4c7
 hideksu:a9adf75e898eacfeb043b93cdb848dda hideksu-a9adf75e.tar.gz e0671cd1c7e4f4f8db4bb6d4fb5d4f28336df2ae3c046082aa951b0778e32ced
-camerahdr camerahdr-S918WVLU8GZIF.tar.gz ed4d9be902918d1d014b91d3fd53cec42512f58744a398ec4e0888be04116bcc
-hdr2023 hdr2023-S918WVLU8GZIF.tar.gz 0f31937af2f04e2edcf1a2319298dfb97e3493aea558be6f3e0070fdb9b37eba
 audioeraser audioeraser-S918WVLU8GZIF.tar.gz a11d2868b3d8ba0121554ea2a31bb65256e0c141c6033c4e6ddb4770f4d11704
 colortone colortone-S918WVLU8GZIF.tar.gz 4be28f16e3631f1e377ecec9ad2b5b78d1abf8c6a9b971435c7ac12604f75e40
 galaxyai galaxyai-S918WVLU8GZIF.tar.gz 5619aaee7580b985df300dcfca1fadc56bc774f60ebb2af9db975876dfe01c0e
 settingssearch settingssearch-S918WVLU8GZIF.tar.gz bddfa32a08def256b7497730a0e7faecf7b1621655ce0cc85bec423843357042
 callscreen callscreen-S918WVLU8GZIF.tar.partaa 6a8d141557050e738b3a805d741463aae46b9322732bdd3039d836c0d116af9a
-callscreen callscreen-S918WVLU8GZIF.tar.partab 3335ea84794746040513e4297175736d792a19f378187d7b970c4058bc421025
-chargewatts:adcea3e330bb75ab20c8a3602d5a3a65 chargewatts-S918WVLU8GZIF-5.tar.gz e359297b48c69f921f4b54a52f0c018787fd67167402d1272c730a5d954ffc34
-chargewatts:fbd2cd7e81ccce52bf1f4720f973ddb7 chargewatts-S918BXXUAGZIF-4.tar.gz cef9e649277c32fc7b300fb701b2b115404cc756d30f0612aa5a4f40d85c70a2"
+callscreen callscreen-S918WVLU8GZIF.tar.partab 3335ea84794746040513e4297175736d792a19f378187d7b970c4058bc421025"
 SETTINGS=/system/priv-app/SecSettings/SecSettings.apk
 # colortone: firmware, md5 of its SecSettings.apk, md5 with files/SecSettings-ead-<firmware>.patch applied
 # (tools/eadpatch.py makes the patch and prints both for another firmware's APK)
@@ -3831,11 +3825,7 @@ AOD_PKG=com.samsung.android.app.aodservice
 # active apk); each tail in the payload is named AOD-<patched md5>.tail so several can live side by side.
 # A Store update is the same file on every model, so its tail goes into every model's payload (v1.8.14 left it
 # out of the S918B's, #56).
-CW_ROWS="systemui adcea3e330bb75ab20c8a3602d5a3a65 030c2e854baf05a2ad929da5aed96418 62025728 S918WVLU8GZIF
-aod 8765be536661cd4f6f8c2e29a6006766 90f34f5d1af98bea2e5ed71594f73339 52326400 8.9.65.90
-aod ea75116a19018c6cb95a0701f506522c 5516690875ece0aa5c48c6f70d72f403 40398848 8.9.67.3
-systemui fbd2cd7e81ccce52bf1f4720f973ddb7 e11054e2fc01140485fd3eaeeb09a775 95891456 S918BXXUAGZIF
-aod cb572b0e9e3fcdfd7416af8a116ff4cb bba34e790b4ced94f36f13871d36baca 52326400 8.9.65.90"
+CW_ROWS=""
 AOD_SYS=/system/priv-app/AODService_v80/AODService_v80.apk
 aod_apk() { pm path $AOD_PKG 2>/dev/null | sed -n 's/^package://p' | head -n 1; }
 cw_rowof() { m=$(md5 "$2"); echo "$CW_ROWS" | awk -v k=$1 -v m="$m" '$1 == k && ($2 == m || $3 == m)'; }   # cw_rowof <kind> <apk>
@@ -4349,23 +4339,7 @@ gms_code() {
 # why_not TWEAK: print why it can't run on this phone (nothing if it can). Needs phone_facts.
 why_not() {
   case "$model" in SM-S911*|SM-S918*) ;; *) echo "this is for the Galaxy S23 / S23 Ultra (SM-S911* / SM-S918*), not $model"; return ;; esac
-  case "$model:$1" in
-    SM-S911*:wifi7|SM-S911*:wifi7icon)
-      echo "Galaxy S23 (SM-S911*) uses Qualcomm qca6490 (Wi-Fi 6E); Wi-Fi 7 requires S23 Ultra's WCN7850"; return ;;
-    SM-S911*:airdrop)
-      if [ ! -f $STOCK_KO ]; then
-        echo "this S23 (qca6490) uses the stock Wi-Fi stack; use the separate s23-airdrop (Mosey-only) module from tarun0/s23-base-tweaks"; return
-      fi ;;
-    SM-S911*:camerahdr|SM-S911*:hdr2023|SM-S911*:tenbit|SM-S911*:autoframe|SM-S911*:logvideo|SM-S911*:camlab|SM-S911*:uhd60lenses)
-      [ -e $V/allow-s911-camhal ] || { echo "unverified on S23 base (dm1q) camera HAL; create $V/allow-s911-camhal to test"; return; } ;;
-  esac
   case $1 in
-    airdrop|wifi7)
-      kernel_supported || { echo "needs firmware $(echo $AIRDROP_FW | sed 's/ /, /g') (this phone runs $build)"; return; }
-      if ! kernel_stock && ! cfg80211_stock; then
-        echo "this kernel ships its own Wi-Fi stack (cfg80211.ko built for $(cfg80211_vermagic | grep . || echo "an unknown kernel"), not $AIRDROP_KBASE*), which the S24 Wi-Fi driver can't register with; the 6 GHz hotspot still works"; return
-      fi
-      [ "${gms:-0}" -ge $GMS_MIN ] || echo "needs Google Play services 26.11 or newer" ;;
     callrec|india)
       [ -f "$CSCF" ] || { echo "can't find this phone's carrier config (mdc.system.path is '$CSYS')"; return; }
       if [ $1 = india ]; then
@@ -4385,13 +4359,9 @@ why_not() {
     weather)
       pkg_has $WX_LIVE || { echo "this phone has no Samsung live wallpaper app ($WX_LIVE)"; return; }
       pkg_has com.samsung.android.app.dressroom || echo "this phone has no Wallpaper and style app (DressRoom)" ;;
-    camerahdr) grep -q "<SEC_FLOATING_FEATURE_$CH_KEY>[^<]" $FF 2>/dev/null || echo "this firmware has no $CH_KEY camera setting to add the HDR steps to" ;;
     videosoftening|afcontrol|aelimit) ff_ok || echo "this firmware's $FF can't be edited" ;;
-    tenbit) [ -f $TB_LIB ] || echo "this phone has no $TB_LIB" ;;
-    wearretry) [ -x $AIR/sqlite3 ] || echo "needs the AirDrop download (its sqlite3 sets the flag): pick AirDrop, apply, then pick this" ;;
     # an older version's patched SystemUI still mounted (an upgrade before a reboot) hides the stock md5; it was
     # built for this phone's stock SystemUI and rows are only ever added, so it counts; cw_apply swaps it
-    chargewatts|wifi7icon) [ -n "$(cw_row)" ] || cw_ours $SYSUI || echo "this phone's SystemUI (md5 $(md5 $SYSUI)) isn't one a patch was made from, checked by MD5 (so far $(echo "$CW_ROWS" | awk '$1 == "systemui" {print $5}' | tr '\n' ',' | sed 's/,$//; s/,/, /g')'s); tools/chargewatts/build.sh can make one" ;;
     hideksu)
       set -- $(hks_row); m=$(md5 $KSUJAR)
       # Our own bind (an older version's patched jar, or a test build) hides the stock md5; hideksu_apply takes it
@@ -4399,11 +4369,7 @@ why_not() {
       { [ -n "$1" ] && { [ "$m" = $1 ] || bound $KSUJAR; }; } || hks_ours ||
         { echo "this phone's /system/framework/services.jar (md5 $m) isn't one a patch was made from ($(echo "$HIDEKSU_JARS" | cut -d' ' -f3- | tr '\n' ',' | sed 's/,$//; s/,/, /g')); tools/hideksupatch.sh can make one"; return; }
       pkg_has me.weishu.kernelsu || echo "the KernelSU manager (me.weishu.kernelsu) isn't installed, so there's nothing to hide" ;;
-    hdr2023) for f in $H23_LIBS; do [ -f /system/lib64/$f ] || { echo "this phone has no /system/lib64/$f to replace"; return; }; done ;;
-    logvideo|camextras|wideflash|prowbtint|zoomrocker|slowmoaf|extstorage|anamorphic|uhd60lenses) cf_ok || echo "this firmware's $CF can't be edited" ;;
-    camlab)
-      cf_ok || { echo "this firmware's $CF can't be edited"; return; }
-      [ -n "$(camlab_lines)" ] || echo "every camlab switch is listed in $CAMLAB_SKIP" ;;
+    camextras|wideflash|prowbtint|zoomrocker|slowmoaf|extstorage|anamorphic) cf_ok || echo "this firmware's $CF can't be edited" ;;
     profps) cf_ok || echo "this firmware's $CF can't be edited" ;;
     galaxyai)
       for p in $GAI_APPS; do [ -f /system/$p/${p#*/}.apk ] || { echo "this phone has no /system/$p/${p#*/}.apk to replace"; return; }; done ;;
@@ -4484,21 +4450,17 @@ qk_save() {   # at the end of an apply that finished: what the next one compares
 }
 is_on() {
   case $1 in
-    airdrop) [ -d /sys/module/wonder ] && bound /system_ext/bin ;;
     battery) mounted /sys/class/power_supply tmpfs ;;
     features) bound $FF && grep -q SETTINGS_SUPPORT_AUTO_POWER_ON_OFF $FF 2>/dev/null ;;
     india) bound $CSCF && grep -q '<SalesCode>INS<' $CSCF 2>/dev/null ;;
     callrec) bound $CSCF && grep -q 'ConfigRecording>RecordingAllowed<' $CSCF 2>/dev/null ;;
     hotspot6g) h6_offered ;;
     applehotspot) ah_on ;;
-    wifi7) bound $WPAS && bound $INI ;;
     display) bound $FF && grep -q "<SEC_FLOATING_FEATURE_LCD_CONFIG_AOD_FULLSCREEN>1<" $FF 2>/dev/null ;;
-    logvideo) bound $CF && grep -q 'name="SUPPORT_LOG_VIDEO" value="true"' $CF 2>/dev/null ;;
     camextras) bound $CF && grep -q 'name="SUPPORT_SUPER_STEADY_HORIZONTAL_LOCK" value="true"' $CF 2>/dev/null ;;
     wideflash) bound $CF && grep -q 'name="SUPPORT_FLASH_IN_WIDE_LENS" value="true"' $CF 2>/dev/null ;;
     prowbtint) bound $CF && grep -q 'name="SUPPORT_PRO_WHITE_BALANCE_TINT" value="true"' $CF 2>/dev/null ;;
     zoomrocker) bound $CF && grep -q 'name="SUPPORT_VIDEO_MODE_ZOOM_ROCKER" value="true"' $CF 2>/dev/null ;;
-    camlab) bound $CF && [ -n "$(camlab_on)" ] ;;
     videosoftening) grep -q '<SEC_FLOATING_FEATURE_CAMERA_SUPPORT_VIDEO_SOFTENING>TRUE<' $FF 2>/dev/null ;;
     afcontrol) grep -q '<SEC_FLOATING_FEATURE_CAMERA_SUPPORT_AFSPEED>TRUE<' $FF 2>/dev/null && grep -q '<SEC_FLOATING_FEATURE_CAMERA_SUPPORT_AFSENSITIVITY>TRUE<' $FF 2>/dev/null ;;
     aelimit) grep -q '<SEC_FLOATING_FEATURE_CAMERA_SUPPORT_AUTO_EXPOSURE_LIMIT>TRUE<' $FF 2>/dev/null ;;
@@ -4514,26 +4476,18 @@ is_on() {
         if [ -n "$1" ] && pkg_at com.sec.android.app.camera $CAM_APK; then
           bound $CAM_APK && grep -q 'name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X2160_24FPS".*supported-mode="[^"]*video' $CF 2>/dev/null
         else true; fi; } ;;
-    uhd60lenses) bound $CF && grep -q 'name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X2160_60FPS".*seamless-zoom-support="true"' $CF 2>/dev/null ;;
-    autoframe) grep -q "<SEC_FLOATING_FEATURE_CAMERA_CONFIG_AUTOFRAMING>uhd<" $FF 2>/dev/null ;;
     bargein) grep -q "<SEC_FLOATING_FEATURE_BIXBY_CONFIG_BARGEIN_PARAM_MODE>2<" $FF 2>/dev/null ;;
-    wearretry) wr_live ;;
     weather) grep -q "<SEC_FLOATING_FEATURE_$WX_KEY>[^<]*GENWEATHER" $FF 2>/dev/null && pkg_has $WX_PKG && ! wx_live_off ;;
     settingssearch) bound /system/$SSI/SecSettingsIntelligence.apk ;;
     callscreen) [ "$(lc_installed)" -ge 400000000 ] 2>/dev/null ;;
     nowbriefnews) sn_ok && ! nb_gated ;;
     vulkan) [ "$(getprop debug.hwui.renderer)" = skiavk ] ;;
-    camerahdr) grep -q 'mfhdr.arcsoft.v4' $FF 2>/dev/null && [ -f /system/lib64/liblow_light_hdr.arcsoft.so ] ;;
     audioeraser) [ -f /system/etc/fastScanner.tflite ] ;;
-    hdr2023) bound /system/lib64/libae_bracket_hdr.arcsoft.so && bound /system/lib64/libhybrid_high_dynamic_range.arcsoft.so ;;
     # only a bind can put a patched Settings there, so without one there's nothing to hash
     colortone) bound $SETTINGS || return 1; sm=$(md5 $SETTINGS); set -- $(ead_row); [ "$sm" = "${3:-none}" ] || [ "$sm" = "$(nh_row | cut -d' ' -f5)" ] ;;
-    tenbit) bound $TB_LIB && [ "$(md5 $TB_LIB)" = "$(md5 $V/tenbit.so)" ] ;;
     galaxyai) bound /system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk ;;
     highlights) nh_on && bound $FF && grep -q '<SEC_FLOATING_FEATURE_GENAI_CONFIG_LLM_VERSION>0\.[7-9][0-9]' $FF 2>/dev/null ;;
     hideksu) hideksu_on ;;
-    chargewatts) cw_on ;;
-    wifi7icon) w7icon_on ;;
     dual5g) [ -f $D5G/applied ] ;;
     nronly) nr_ours ;;
     natroam) natroam_on ;;
